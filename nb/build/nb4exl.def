@@ -1,0 +1,4 @@
+LIBRARY scintilla_ex
+EXPORTS
+?GetSymbol@DynamicLibrary@@QEBAPEAXPEBD@Z
+?Load@DynamicLibrary@@SAPEAV1@PEBD@Z

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="Notepad4exe" />
+		<Option pch_mode="2" />
+		<Option compiler="x64_microsoft_visual_c_2010" />
+		<Build>
+			<Target title="Notepad4">
+				<Option output="bin/Release/Notepad4" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Release/" />
+				<Option type="0" />
+				<Option compiler="x64_microsoft_visual_c_2010" />
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="/TP" />
+			<Add option="/std:c++20" />
+			<Add option="/GS-" />
+			<Add option="/Os" />
+			<Add option="/Ox" />
+			<Add option="/W3" />
+			<Add option="/Zc:wchar_t" />
+			<Add option="/DNDEBUG" />
+			<Add option="/DSTRICT_TYPED_ITEMIDS" />
+			<Add option="/DNOMINMAX" />
+			<Add option="/DUNICODE" />
+			<Add option="/D_UNICODE" />
+			<Add directory="Q:/9/kpk/include/winrt" />
+			<Add directory="../scintilla/include" />
+			<Add directory="../scintilla/lexlib" />
+			<Add directory="../scintilla/src" />
+			<Add directory="../src" />
+		</Compiler>
+		<Linker>
+			<Add option="/DYNAMICBASE:NO" />
+			<Add option="/LTCG" />
+			<Add library="nb4" />
+			<Add library="ucrt" />
+			<Add library="vcruntime" />
+		</Linker>
+		<Unit filename="../src/Notepad4.rc">
+			<Option compilerVar="WINDRES" />
+		</Unit>
+		<Unit filename="winmain.cpp" />
+		<Extensions>
+			<code_completion />
+			<envvars />
+		</Extensions>
+	</Project>
+</CodeBlocks_project_file>

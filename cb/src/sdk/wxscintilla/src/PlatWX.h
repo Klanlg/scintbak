@@ -1,0 +1,139 @@
+
+#include <wx/defs.h>
+#include <wx/imaglist.h>
+
+#include "Platform.h"
+
+using Scintilla::Internal::ColourRGBA;
+using Scintilla::Internal::Font;
+using Scintilla::Internal::FontParameters;
+using Scintilla::Internal::IListBoxDelegate;
+using Scintilla::Internal::ListBox;
+using Scintilla::Internal::ListOptions;
+using Scintilla::Internal::Point;
+using Scintilla::Internal::PRectangle;
+using Scintilla::Internal::Window;
+using Scintilla::Internal::XYPOSITION;
+
+/* C::B begin */
+#ifndef wxOVERRIDE
+    #define wxOVERRIDE override
+#endif // wxOVERRIDE
+#ifndef wxFALLTHROUGH
+    #define wxFALLTHROUGH
+#endif // wxFALLTHROUGH
+/* C::B end */
+
+wxRect wxRectFromPRectangle(PRectangle prc);
+PRectangle PRectangleFromwxRect(wxRect rc);
+wxColour wxColourFromCD(const ColourRGBA& ca);
+
+class ListBoxImpl : public ListBox {
+private:
+    int                 lineHeight;
+    int                 codePage;
+    int                 desiredVisibleRows;
+    int                 aveCharWidth;
+    size_t              maxStrWidth;
+    Point               location;       // Caret location at which the list is opened
+    wxImageList*        imgList;
+    wxArrayInt*         imgTypeMap;
+    IListBoxDelegate*   delegate;
+    ListOptions         listOptions;
+/* C::B begin */
+    Scintilla::Technology technology;
+/* C::B end */
+
+public:
+    ListBoxImpl();
+    ~ListBoxImpl();
+
+    virtual void SetFont(std::shared_ptr<Font> font) noexcept wxOVERRIDE;
+    virtual void SCICALL Create(Window &parent, int ctrlID, Point location_, int lineHeight_, int codePage_, Scintilla::Technology technology_) noexcept wxOVERRIDE;
+    virtual void SetAverageCharWidth(int width, double ascent) noexcept wxOVERRIDE;
+    virtual void SetVisibleRows(int rows) noexcept wxOVERRIDE;
+    virtual int GetVisibleRows() const noexcept wxOVERRIDE;
+    virtual PRectangle GetDesiredRect() wxOVERRIDE;
+    virtual int CaretFromEdge() const noexcept wxOVERRIDE;
+    virtual void Clear() noexcept wxOVERRIDE;
+            void Append(const char *s, int type = -1);
+            void Append(const wxString& text, int type);
+    virtual int Length() const noexcept wxOVERRIDE;
+    virtual void Select(int n) wxOVERRIDE;
+    virtual int GetSelection() const noexcept wxOVERRIDE;
+    virtual std::string GetValue(int n) const wxOVERRIDE;
+    virtual void RegisterImage(int type, const char *xpm_data) wxOVERRIDE;
+            void RegisterImageHelper(int type, const wxBitmap& bmp);
+    virtual void RegisterRGBAImage(int type, int width, int height, const unsigned char *pixelsImage) wxOVERRIDE;
+    virtual void ClearRegisteredImages() noexcept wxOVERRIDE;
+    virtual void SetDelegate(IListBoxDelegate *lbDelegate) noexcept wxOVERRIDE;
+    virtual void SetList(const char* list, char separator, char typesep) wxOVERRIDE;
+    virtual void SCICALL SetOptions(const ListOptions &options_) noexcept wxOVERRIDE;
+};
+
+class SurfaceData
+{
+public:
+    virtual ~SurfaceData(){}
+};
+
+#if wxUSE_GRAPHICS_DIRECT2D
+
+#include "wx/msw/private/graphicsd2d.h"
+#include "wx/msw/private/comptr.h"
+
+class ScintillaWX;
+
+class SurfaceDataD2D: public SurfaceData
+{
+public:
+    SurfaceDataD2D(ScintillaWX*);
+    bool Initialised() const;
+    void DiscardGraphicsResources();
+    HRESULT CreateGraphicsResources();
+    void SetEditorPaintAbandoned();
+
+    ID2D1DCRenderTarget* GetRenderTarget() const { return m_pRenderTarget.get(); }
+    ID2D1SolidColorBrush* GetSolidBrush() const { return m_pSolidBrush.get(); }
+    ID2D1BitmapBrush* GetPatternBrush() const { return m_pPatternBrush.get(); }
+    IDWriteRenderingParams* GetDefaultRenderingParams() const
+        { return m_defaultRenderingParams; }
+    IDWriteRenderingParams* GetCustomClearTypeRenderingParams() const
+        { return m_customClearTypeRenderingParams; }
+
+private:
+    wxCOMPtr<ID2D1Factory> m_pD2DFactory;
+    wxCOMPtr<IDWriteFactory> m_pDWriteFactory;
+    wxCOMPtr<ID2D1DCRenderTarget> m_pRenderTarget;
+    wxCOMPtr<ID2D1SolidColorBrush> m_pSolidBrush;
+    wxCOMPtr<ID2D1BitmapBrush> m_pPatternBrush;
+    wxCOMPtr<IDWriteRenderingParams> m_defaultRenderingParams;
+    wxCOMPtr<IDWriteRenderingParams> m_customClearTypeRenderingParams;
+
+    ScintillaWX* m_editor;
+};
+
+class SurfaceFontDataD2D: public SurfaceData
+{
+public:
+    SurfaceFontDataD2D(const FontParameters& fp);
+    bool Initialised() const;
+
+    XYPOSITION GetAscent() const { return m_ascent; }
+    XYPOSITION GetDescent() const { return m_descent; }
+    XYPOSITION GetInternalLeading() const { return m_internalLeading; }
+    XYPOSITION GetAverageCharWidth() const { return m_averageCharWidth; }
+
+    D2D1_TEXT_ANTIALIAS_MODE GetFontQuality() const { return m_aaMode; }
+    IDWriteTextFormat* GetFormat() const { return m_pTextFormat.get(); }
+
+private:
+    XYPOSITION m_ascent;
+    XYPOSITION m_descent;
+    XYPOSITION m_internalLeading;
+    XYPOSITION m_averageCharWidth;
+    D2D1_TEXT_ANTIALIAS_MODE m_aaMode;
+    wxCOMPtr<IDWriteTextFormat> m_pTextFormat;
+};
+
+#endif // wxUSE_GRAPHICS_DIRECT2D

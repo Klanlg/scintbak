@@ -1,0 +1,4 @@
+LIBRARY scintilla_ex
+EXPORTS
+?GetSymbol^DynamicLibrary^^QEBAPEAXPEBD^Z = f_GetSymbol  
+?Load^DynamicLibrary^^SAPEAV1^PEBD^Z = f_Load

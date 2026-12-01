@@ -1,0 +1,24 @@
+# depslib dependency file v1.0
+1794771108 source:q:\z\foxgi\zbbt\notepad4\src\notepad4.rc
+	"resource.h"
+	"config.h"
+	<afxres.h>
+	<winresrc.h>
+	<winres.h>
+	"Notepad4.ver"
+
+1794734536 q:\z\foxgi\zbbt\notepad4\src\resource.h
+
+1794734536 q:\z\foxgi\zbbt\notepad4\src\config.h
+
+1794734536 q:\z\foxgi\zbbt\notepad4\src\notepad4.ver
+	"Version.h"
+
+1794734536 q:\z\foxgi\zbbt\notepad4\src\version.h
+	"VersionRev.h"
+
+1794734536 q:\z\foxgi\zbbt\notepad4\src\versionrev.h
+
+1794770108 source:q:\z\foxgi\zbbt\notepad4\build\winmain.cpp
+	<windows.h>
+

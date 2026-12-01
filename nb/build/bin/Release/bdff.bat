@@ -1,0 +1,1 @@
+"D:\Program Files\filemod\toolbox\IDAp\binja\bindiff.exe" --primary=149.BinExport --secondary=152.BinExport
