@@ -1,0 +1,1 @@
+"Q:\9\kplr64\bin\lib.exe" /machine:amd64 /def:%1
